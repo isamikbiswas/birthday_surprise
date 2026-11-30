@@ -158,7 +158,9 @@ button:active {
     transform:translateY(0) rotate(-6deg);
     opacity:0;
   }
-  10% {opacity:1;}
+  10% {
+    opacity:1;
+  }
   100% {
     transform:translateY(-140vh) rotate(12deg);
     opacity:0;
@@ -193,17 +195,25 @@ button:active {
 }
 
 .cake-gif {
+  display:block;
   width:260px;
   max-width:85vw;
+  height:auto;
   border-radius:12px;
   box-shadow:0 6px 20px rgba(0,0,0,.12);
   animation:cakePulse .6s ease-out;
 }
 
 @keyframes cakePulse {
-  0% {transform:scale(.95);}
-  50% {transform:scale(1.05);}
-  100% {transform:scale(1);}
+  0% {
+    transform:scale(.95);
+  }
+  50% {
+    transform:scale(1.05);
+  }
+  100% {
+    transform:scale(1);
+  }
 }
 
 /* BANNER */
@@ -235,14 +245,31 @@ button:active {
   animation:sway 3s ease-in-out infinite alternate;
 }
 
-.flag:nth-child(4n+1) {background:#ffe066;color:#333;}
-.flag:nth-child(4n+2) {background:#ffadad;}
-.flag:nth-child(4n+3) {background:#a0c4ff;}
-.flag:nth-child(4n+4) {background:white;color:#333;}
+.flag:nth-child(4n+1) {
+  background:#ffe066;
+  color:#333;
+}
+
+.flag:nth-child(4n+2) {
+  background:#ffadad;
+}
+
+.flag:nth-child(4n+3) {
+  background:#a0c4ff;
+}
+
+.flag:nth-child(4n+4) {
+  background:white;
+  color:#333;
+}
 
 @keyframes sway {
-  from {transform:rotate(-3deg);}
-  to {transform:rotate(3deg);}
+  from {
+    transform:rotate(-3deg);
+  }
+  to {
+    transform:rotate(3deg);
+  }
 }
 
 /* FINAL MESSAGE */
@@ -270,6 +297,8 @@ button:active {
   touch-action:none;
   user-select:none;
 }
+
+/* RESPONSIVE */
 
 @media(max-width:520px) {
   .flag {
@@ -523,7 +552,7 @@ partyPage.classList.add('active');
 });
 
 
-// NO BUTTON AND SAD CAT
+/* NO BUTTON AND SAD CAT */
 
 function showNoPanel(){
 
@@ -628,17 +657,36 @@ clearInterval(timer);
 }
 
 
-/* CAKE */
+/* CAKE - FIXED */
 
 function revealCake(){
 
 cakeBtn.classList.add('hidden');
 
-musicBtn.classList.remove('hidden');
+// Set loading and error handlers BEFORE assigning the image URL.
 
-cakeGif.src="https://github.com/isamikbiswas/birthday_surprise/blob/main/thumb.gif?raw=true";
+cakeGif.onload=()=>{
 
 cakeGif.classList.remove('hidden');
+
+musicBtn.classList.remove('hidden');
+
+};
+
+cakeGif.onerror=()=>{
+
+cakeBtn.classList.remove('hidden');
+
+alert("Oops! The birthday cake couldn't load. Please check your internet connection and try again.");
+
+console.error("Cake GIF loading failed:",cakeGif.src);
+
+};
+
+// Direct GitHub RAW image URL.
+// This points to thumb.gif in your main repository branch.
+
+cakeGif.src="https://raw.githubusercontent.com/isamikbiswas/birthday_surprise/main/thumb.gif";
 
 }
 
@@ -687,8 +735,11 @@ setTimeout(()=>el.remove(),3600);
 finalMsg.classList.remove('hidden');
 
 finalMsg.scrollIntoView({
+
 behavior:'smooth',
+
 block:'center'
+
 });
 
 }
@@ -746,4 +797,3 @@ blowBtn.classList.add('hidden');
 
 </body>
 </html>
-```
